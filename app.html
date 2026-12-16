@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Travel Planner</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: #f1eee7;
+    color: #344638;
+}
+
+header {
+    background: #536b59;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+h2 {
+    color: #536b59;
+}
+
+label {
+    display: block;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #b7c4b7;
+    border-radius: 7px;
+    font-size: 16px;
+    background: white;
+}
+
+button {
+    background: #536b59;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    margin-top: 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #344638;
+}
+
+.result {
+    display: none;
+    line-height: 1.7;
+}
+
+.result h2 {
+    margin-top: 0;
+}
+
+.destination {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a47749;
+}
+
+ul {
+    line-height: 1.9;
+}
+
+.bucket-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+}
+
+.bucket-item button {
+    margin: 0;
+    padding: 6px 12px;
+    background: #a47749;
+    font-size: 13px;
+}
+
+.small-button {
+    background: #a47749;
+    margin-left: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #536b59;
+    color: white;
+}
+
+footer a {
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>✈ Dream Travel Planner</h1>
+    <p>Your next adventure starts here.</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Plan Your Dream Trip</h2>
+        <p>Tell us what kind of adventure you're looking for!</p>
+
+        <label for="style">What type of trip do you want?</label>
+        <select id="style">
+            <option value="adventure">Adventure & Outdoors</option>
+            <option value="relaxation">Relaxation & Beaches</option>
+            <option value="culture">Culture & History</option>
+            <option value="food">Food & City Exploring</option>
+        </select>
+
+        <label for="budget">What's your budget per person?</label>
+        <select id="budget">
+            <option value="low">Under $1,000</option>
+            <option value="medium">$1,000 - $2,500</option>
+            <option value="high">$2,500+</option>
+        </select>
+
+        <label for="region">Where would you like to go?</label>
+        <select id="region">
+            <option value="any">Surprise Me!</option>
+            <option value="europe">Europe</option>
+            <option value="asia">Asia</option>
+            <option value="america">North America</option>
+        </select>
+
+        <label for="days">How long is your trip?</label>
+        <select id="days">
+            <option value="3">3 Days</option>
+            <option value="5">5 Days</option>
+            <option value="7">7 Days</option>
+            <option value="14">2 Weeks</option>
+        </select>
+
+        <button onclick="planTrip()">Generate My Dream Trip!</button>
+    </div>
+
+    <div class="card result" id="result">
+        <h2>Your Dream Trip!</h2>
+        <div class="destination" id="destination"></div>
+        <p id="description"></p>
+        <h3>Your Suggested Itinerary</h3>
+        <ul id="itinerary"></ul>
+        <button onclick="saveTrip()">♡ Add to My Bucket List</button>
+        <button class="small-button" onclick="planTrip()">Try Another Trip</button>
+    </div>
+
+    <div class="card">
+        <h2>My Travel Bucket List ♡</h2>
+        <p>Save the destinations you want to visit someday!</p>
+        <ul id="bucketList">
+            <li>Your saved destinations will appear here.</li>
+        </ul>
+        <button class="small-button" onclick="clearList()">Clear Bucket List</button>
+    </div>
+
+</div>
+
+<footer>
+    <p>Adventure is waiting. Where will you go next?</p>
+    <a href="scratch.html">Back to Travel the World</a>
+</footer>
+
+<script>
+
+let currentDestination = "";
+
+const destinations = {
+    adventure: {
+        europe: ["Switzerland", "Norway", "Austria"],
+        asia: ["Nepal", "Japan", "Thailand"],
+        america: ["Colorado", "Alaska", "Costa Rica"]
+    },
+    relaxation: {
+        europe: ["Amalfi Coast, Italy", "Greek Islands", "Algarve, Portugal"],
+        asia: ["Bali, Indonesia", "Phuket, Thailand", "Maldives"],
+        america: ["Hawaii", "Charleston, South Carolina", "Cancun, Mexico"]
+    },
+    culture: {
+        europe: ["Rome, Italy", "Paris, France", "London, England"],
+        asia: ["Kyoto, Japan", "Seoul, South Korea", "Istanbul, Turkey"],
+        america: ["Washington, DC", "New York City", "Quebec City"]
+    },
+    food: {
+        europe: ["Florence, Italy", "Barcelona, Spain", "Paris, France"],
+        asia: ["Tokyo, Japan", "Bangkok, Thailand", "Singapore"],
+        america: ["New Orleans", "New York City", "Mexico City"]
+    }
+};
+
+const activities = {
+    adventure: [
+        "Explore a scenic hiking trail",
+        "Try an outdoor adventure or excursion",
+        "Discover a beautiful natural landmark",
+        "Take a guided sightseeing tour"
+    ],
+    relaxation: [
+        "Spend the day at a beautiful beach",
+        "Enjoy a relaxing afternoon",
+        "Explore a local market",
+        "Watch the sunset at a scenic location"
+    ],
+    culture: [
+        "Visit a famous historical landmark",
+        "Explore a local museum",
+        "Take a walking tour of the city",
+        "Discover local traditions and architecture"
+    ],
+    food: [
+        "Visit a popular local restaurant",
+        "Take a food tour",
+        "Explore a local market",
+        "Try a traditional cooking class"
+    ]
+};
+
+function planTrip() {
+
+    const style = document.getElementById("style").value;
+    const budget = document.getElementById("budget").value;
+    const region = document.getElementById("region").value;
+    const days = Number(document.getElementById("days").value);
+
+    const regions = ["europe", "asia", "america"];
+
+    const selectedRegion = region === "any"
+        ? regions[Math.floor(Math.random() * regions.length)]
+        : region;
+
+    const options = destinations[style][selectedRegion];
+
+    currentDestination = options[
+        Math.floor(Math.random() * options.length)
+    ];
+
+    const budgetText = {
+        low: "a budget-friendly",
+        medium: "a moderately priced",
+        high: "a luxury"
+    };
+
+    document.getElementById("destination").textContent =
+        currentDestination;
+
+    document.getElementById("description").textContent =
+        "We recommend " + currentDestination +
+        " for your " + days + "-day trip! Based on your preferences, " +
+        "this could be " + budgetText[budget] +
+        " adventure focused on " + style + ".";
+
+    const itinerary = document.getElementById("itinerary");
+    itinerary.innerHTML = "";
+
+    for (let i = 1; i <= days; i++) {
+
+        const activity = activities[style][(i - 1) % 4];
+
+        const item = document.createElement("li");
+
+        item.textContent = "Day " + i + ": " + activity;
+
+        itinerary.appendChild(item);
+    }
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function saveTrip() {
+
+    if (!currentDestination) return;
+
+    const list = document.getElementById("bucketList");
+
+    if (list.textContent.includes("Your saved destinations")) {
+        list.innerHTML = "";
+    }
+
+    const items = Array.from(list.querySelectorAll("li"));
+
+    if (items.some(item =>
+        item.dataset.destination === currentDestination
+    )) {
+        alert("This destination is already on your bucket list!");
+        return;
+    }
+
+    const item = document.createElement("li");
+    item.dataset.destination = currentDestination;
+    item.textContent = currentDestination;
+
+    list.appendChild(item);
+
+    alert("Destination saved to your bucket list!");
+}
+
+function clearList() {
+    document.getElementById("bucketList").innerHTML =
+        "<li>Your saved destinations will appear here.</li>";
+}
+
+</script>
+
+</body>
+</html>
