@@ -1,0 +1,86 @@
+
+/* Overall page styling */
+body {
+    background-color: #f1eee7;
+    color: #333333;
+    font-family: Georgia, serif;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* Main heading */
+.header {
+    background-color: #536b59;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+/* Introduction section */
+.intro {
+    background-color: white;
+    margin: 30px auto;
+    padding: 30px;
+    width: 80%;
+    border-radius: 12px;
+}
+
+/* Travel image */
+.travel-image {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Destination list */
+.destinations {
+    background-color: #e0e8df;
+    margin: 30px auto;
+    padding: 30px;
+    width: 80%;
+    border-radius: 12px;
+}
+
+/* Video section */
+.video-section {
+    background-color: white;
+    margin: 30px auto;
+    padding: 30px;
+    width: 80%;
+    border-radius: 12px;
+}
+
+/* Tableau section */
+.tableau-section {
+    background-color: #e0e8df;
+    margin: 30px auto;
+    padding: 30px;
+    width: 80%;
+    border-radius: 12px;
+    scroll-margin-top: 20px;
+}
+
+/* Footer */
+.footer {
+    background-color: #536b59;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+/* Links */
+a {
+    color: #b47a45;
+    font-weight: bold;
+}
+
+.header a,
+.footer a {
+    color: white;
+}
+
+/* Section headings */
+h2 {
+    color: #536b59;
+}
